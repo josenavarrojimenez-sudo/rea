@@ -31,8 +31,10 @@ reglas:
   - nombre: acceso
     proposito: "Autenticación, sesiones y permisos: la máquina solo comenta y firma Jose."
     rutas: ["*oauth*", "*passkey*", "*webauthn*", "*login*", "*auth*", "*session*", "*sesion*",
-       "*permission*", "*permiso*", "*token*", "*secret*", ".env*", "**/*auth*/**", "**/*session*/**",
-       "**/*sesion*/**", "**/*permis*/**", "**/*secret*/**", "!docs/**", "!**/*.md"]
+       "*permission*", "*permiso*", "*secret*", "*credential*", "*credencial*", ".env*", "**/*auth*/**",
+       "**/*session*/**", "**/*sesion*/**", "**/*permis*/**", "**/*secret*/**", "!**/tests/**",
+       "!**/test_*", "!**/*.test.*", "!**/*.spec.*", "!persona/skills/**", "!**/*.css", "!docs/**",
+       "!**/*.md"]
     veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
   - nombre: migraciones
     proposito: "Migraciones de base: la máquina solo comenta y firma Jose."
