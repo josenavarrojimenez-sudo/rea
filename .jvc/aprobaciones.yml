@@ -1,0 +1,58 @@
+# .jvc/aprobaciones.yml — REA
+# Política de jvc-ship (infra/ship/README.md del repo jupiter-voice-console). Se lee SIEMPRE de la rama
+# base; un PR no afloja su propia política. Con `modo: exigir` jvc-mezclar-pr mezcla solo si jvc-ship
+# da el PR por listo; con `modo: observar` solo informa y no traba nada.
+# Gana la regla más estricta de cada archivo y entre todos los archivos del PR.
+# Los asientos los llenan solo firmas de `jvc-ship aprobar --por <login>` (con JVC_SHIP_FIRMA_DE_JOSE=1),
+# atadas al sha y al diff. Abrir el PR no llena ninguno: los agentes publican con la cuenta de máquina.
+version: 1
+modo: exigir
+por_defecto: persona
+reglas:
+  - nombre: docs-y-pruebas
+    proposito: "Documentación y pruebas: si la revisión pasa, la máquina aprueba sola."
+    rutas: ["docs/**", "**/*.md", "**/*.mdx", "**/tests/**", "**/test/**", "**/__tests__/**", "**/e2e/**",
+       "**/*.test.*", "**/*.spec.*", "**/test_*.py", "**/*_test.py"]
+    veredicto: {maquina: comenta, asientos: 1}
+    excepciones:
+      - {si: "revision = pasa", veredicto: {maquina: aprueba, asientos: 0}}
+  - nombre: codigo
+    proposito: "Código general: si la revisión pasa, la máquina aprueba; si no, una firma."
+    rutas: ["**"]
+    veredicto: {maquina: comenta, asientos: 1}
+    excepciones:
+      - {si: "revision = pasa", veredicto: {maquina: aprueba, asientos: 0}}
+  - nombre: dinero
+    proposito: "Cobros, pagos, facturas, ONVO y cajas: la máquina solo comenta y firma Jose."
+    rutas: ["*onvo*", "*cobro*", "**/*cobro*/**", "*pago*", "**/*pago*/**", "*payment*", "**/*payment*/**",
+       "*billing*", "**/*billing*/**", "*factura*", "**/*factura*/**", "*invoice*", "*refund*",
+       "*reembolso*", "*checkout*", "*sinpe*", "*hacienda*", "**/*hacienda*/**", "!docs/**", "!**/*.md"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
+  - nombre: acceso
+    proposito: "Autenticación, sesiones y permisos: la máquina solo comenta y firma Jose."
+    rutas: ["*oauth*", "*passkey*", "*webauthn*", "*login*", "*auth*", "*session*", "*sesion*",
+       "*permission*", "*permiso*", "*secret*", "*credential*", "*credencial*", ".env*", "*token*",
+       "*Token*", "*Auth*", "*Session*", "*Sesion*", "*Permission*", "*Permiso*", "*Secret*",
+       "*Credential*", "*Credencial*", "**/*Auth*/**", "**/*Session*/**", "**/*Permis*/**",
+       "**/*Secret*/**", "**/*auth*/**", "**/*session*/**", "**/*sesion*/**", "**/*permis*/**",
+       "**/*secret*/**", "!**/tests/**", "!**/test_*", "!**/*.test.*", "!**/*.spec.*",
+       "!persona/skills/**", "!**/*.css", "!docs/**", "!**/*.md"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
+  - nombre: migraciones
+    proposito: "Migraciones de base: la máquina solo comenta y firma Jose."
+    rutas: ["**/migrations/**", "**/alembic/**", "**/*.sql"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
+  - nombre: ci
+    proposito: "Workflows de CI: la máquina solo comenta y firma Jose."
+    rutas: [".github/**"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
+  - nombre: publicacion
+    proposito: "Scripts de deploy y publicación: la máquina solo comenta y firma Jose."
+    rutas: ["install.sh", "release-please-config.json", ".release-please-manifest.json", "scripts/ci/**",
+       ".husky/**"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
+  - nombre: politica
+    proposito: "La política y lo que gobierna a los agentes y a la revisión: firma Jose."
+    rutas: [".jvc/**", "**/AGENTS.md", "**/CLAUDE.md", "REVIEW.md", ".gitattributes", ".gitmodules",
+       "**/CODEOWNERS", ".agents/**"]
+    veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
