@@ -26,7 +26,7 @@ reglas:
     proposito: "Cobros, pagos, facturas, ONVO y cajas: la máquina solo comenta y firma Jose."
     rutas: ["*onvo*", "*cobro*", "**/*cobro*/**", "*pago*", "**/*pago*/**", "*payment*", "**/*payment*/**",
        "*billing*", "**/*billing*/**", "*factura*", "**/*factura*/**", "*invoice*", "*refund*",
-       "*reembolso*", "*checkout*", "*sinpe*", "*hacienda*", "**/*hacienda*/**", "!docs/**", "!**/*.md"]
+       "*reembolso*", "*checkout*", "*sinpe*", "*hacienda*", "**/*hacienda*/**", "**/*onvo*/**", "**/*invoice*/**", "**/*refund*/**", "**/*reembolso*/**", "**/*checkout*/**", "**/*sinpe*/**", "!docs/**", "!**/*.md"]
     veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
   - nombre: acceso
     proposito: "Autenticación, sesiones y permisos: la máquina solo comenta y firma Jose."
@@ -36,7 +36,7 @@ reglas:
        "*Credential*", "*Credencial*", "**/*Auth*/**", "**/*Session*/**", "**/*Permis*/**",
        "**/*Secret*/**", "**/*auth*/**", "**/*session*/**", "**/*sesion*/**", "**/*permis*/**",
        "**/*secret*/**", "!**/tests/**", "!**/test_*", "!**/*.test.*", "!**/*.spec.*",
-       "!persona/skills/**", "!**/*.css", "!docs/**", "!**/*.md"]
+       "!**/*.css", "!docs/**", "!**/*.md"]
     veredicto: {maquina: comenta, asientos: 1, de: [josenavarrojimenez-sudo]}
   - nombre: migraciones
     proposito: "Migraciones de base: la máquina solo comenta y firma Jose."
